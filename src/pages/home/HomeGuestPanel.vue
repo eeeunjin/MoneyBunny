@@ -20,7 +20,11 @@
         </button>
       </div>
       <p class="trustNote" aria-live="polite">
-        <span class="lock" aria-hidden="true">🔒</span>
+        <img
+          src="@/assets/images/icons/policy/padlock.png"
+          alt=""
+          class="lockIcon"
+        />
         개인정보는 암호화되어 안전하게 보호됩니다.
       </p>
     </div>
@@ -28,17 +32,17 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
-import { useRouter, useRoute } from "vue-router";
-import bunny5 from "@/assets/images/icons/bunny/loginbunny.png"; // 기본 히어로 이미지
+import { computed } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import bunny5 from '@/assets/images/icons/bunny/loginbunny.png'; // 기본 히어로 이미지
 
 const props = defineProps({
-  image: { type: String, default: "" },
-  loginRouteName: { type: String, default: "login" },
-  signupRouteName: { type: String, default: "signUpEmailRequest" },
+  image: { type: String, default: '' },
+  loginRouteName: { type: String, default: 'login' },
+  signupRouteName: { type: String, default: 'signUpEmailRequest' },
 });
 
-const emit = defineEmits(["login", "signUpEmailRequest"]);
+const emit = defineEmits(['login', 'signUpEmailRequest']);
 const router = useRouter();
 const route = useRoute();
 
@@ -58,9 +62,9 @@ function goLogin() {
         name: props.loginRouteName,
         query: { redirect: redirectTarget.value },
       });
-    else emit("login");
+    else emit('login');
   } catch {
-    emit("login");
+    emit('login');
   }
 }
 function goSignup() {
@@ -70,9 +74,9 @@ function goSignup() {
         name: props.signupRouteName,
         query: { redirect: redirectTarget.value },
       });
-    else emit("signup");
+    else emit('signup');
   } catch {
-    emit("signup");
+    emit('signup');
   }
 }
 </script>
@@ -87,19 +91,19 @@ function goSignup() {
 .ctaCard,
 .featuresCard {
   background: #fff;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid var(--input-outline-2, #e6eaf3);
 }
 
 /* 로그인 카드 */
 .ctaCard {
-  padding: 20px 16px 14px;
+  padding: 10px 16px;
   text-align: center;
 }
 
 .heroIcon {
-  width: 110px;
-  height: 110px;
+  width: 120px;
+  height: 120px;
   border-radius: 999px;
   margin: 0 auto 6px;
   /* background: var(--input-bg-2, #f3f6fd); */
@@ -108,9 +112,9 @@ function goSignup() {
   overflow: hidden;
 }
 .heroIcon img {
-  width: 85%;
+  width: 80%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
 }
 
 .title {
@@ -157,9 +161,10 @@ function goSignup() {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
-.trustNote .lock {
-  font-size: 11px;
+.trustNote .lockIcon {
+  width: 12px;
+  height: 12px;
 }
 </style>

@@ -248,9 +248,9 @@ const onCta = () => {
 /* CTA */
 .cta {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   height: 55px;
   border-radius: 6px;
   border: 0;
